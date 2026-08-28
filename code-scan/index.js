@@ -679,6 +679,12 @@ app.get("/projects/:projectId/scans", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`SecureCode backend running on http://localhost:${PORT}`);
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
+
+const PORT = process.env.PORT || 4000;
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`SecureCode backend running on port ${PORT}`);
 });

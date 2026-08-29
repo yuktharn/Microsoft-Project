@@ -1,0 +1,33 @@
+# Render Blueprint for the SecureCode backend.
+# If you create the web service via this file ("New > Blueprint" in Render),
+# all of the settings below are applied automatically. If you already created
+# the service from the dashboard, match these values there instead:
+#   Root Directory : code-scan
+#   Build Command  : npm install
+#   Start Command  : npm start
+services:
+  - type: web
+    name: securecode-backend
+    runtime: node
+    rootDir: code-scan
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    # Render injects PORT automatically; do not set it here or hardcode it.
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

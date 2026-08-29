@@ -10,7 +10,33 @@ const { encryptToken, decryptToken } = require("./tokenCrypto");
 const { fetchRepoFiles, fetchRepoSnapshot } = require("./githubFetcher");
 
 const app = express();
-app.use(cors());
+
+// CORS: allow the deployed Vercel frontend, local dev servers, and any extra
+// origins listed in CORS_ORIGINS (comma-separated). Requests that send no
+// Origin header (curl, health checks, server-to-server) are always allowed.
+const ALLOWED_ORIGINS = [
+  "https://microsoft-project-git-main-yuktharns-projects.vercel.app",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:4173",
+  ...(process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
+];
+
+app.use(
+  cors({
+    origin(origin, cb) {
+      if (!origin || ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
+      console.warn(`Blocked CORS request from origin: ${origin}`);
+      return cb(null, false);
+    },
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.use(express.json({ limit: "10mb" }));
 
 const PORT = process.env.PORT || 4000;
@@ -127,6 +153,25 @@ function formatScanHistory(row) {
     scannedAt: row.scanned_at,
   };
 }
+
+app.get("/", (req, res) => {
+  res.json({
+    name: "SecureCode Scanner API",
+    status: "running",
+    endpoints: [
+      "GET /health",
+      "POST /scan",
+      "GET /history",
+      "GET /history/:id",
+      "GET /projects",
+      "POST /projects",
+      "GET /projects/:projectId",
+      "PATCH /projects/:projectId",
+      "POST /projects/:projectId/scan",
+      "GET /projects/:projectId/scans",
+    ],
+  });
+});
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
@@ -679,6 +724,6 @@ app.get("/projects/:projectId/scans", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`SecureCode backend running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`SecureCode backend running on port ${PORT}`);
 });

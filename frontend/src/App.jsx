@@ -12,7 +12,7 @@ import './App.css';
 import ProjectsPanel from './ProjectsPanel';
 import ResultsPanel from './components/ResultsPanel';
 
-const API_URL = 'http://localhost:4000';
+const API_URL = import.meta.env.VITE_API_URL || 'https://microsoft-project-gel1.onrender.com';
 
 // Sidebar nav, grouped to match the full feature list. "How It Works" reuses
 // the existing topbar modal instead of a page (special: 'modal'). Everything
@@ -2798,7 +2798,7 @@ export default function App() {
     } catch (err) {
       setHistoryError(
         err.message === 'Failed to fetch'
-          ? "Can't reach the backend. Is it running on localhost:4000?"
+          ? `Can't reach the backend at ${API_URL}. Make sure it is deployed and running.`
           : err.message
       );
     } finally {
@@ -2891,7 +2891,7 @@ export default function App() {
     } catch (err) {
       setError(
         err.message === 'Failed to fetch'
-          ? "Can't reach the scanner backend. Is it running on localhost:4000?"
+          ? `Can't reach the scanner backend at ${API_URL}. Make sure it is deployed and running.`
           : err.message
       );
     } finally {

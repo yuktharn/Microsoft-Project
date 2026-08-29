@@ -12,7 +12,7 @@ import './App.css';
 import ProjectsPanel from './ProjectsPanel';
 import ResultsPanel from './components/ResultsPanel';
 
-const API_URL = import.meta.env.VITE_API_URL || 'https://microsoft-project-gel1.onrender.com';
+const API_URL = import.meta.env.VITE_API_URL || 'https://microsoft-project-qel1.onrender.com';
 
 // Sidebar nav, grouped to match the full feature list. "How It Works" reuses
 // the existing topbar modal instead of a page (special: 'modal'). Everything

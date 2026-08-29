@@ -15,7 +15,8 @@ const app = express();
 // origins listed in CORS_ORIGINS (comma-separated). Requests that send no
 // Origin header (curl, health checks, server-to-server) are always allowed.
 const ALLOWED_ORIGINS = [
-  "https://microsoft-project-git-main-yuktharns-projects.vercel.app",
+  "https://microsoft-project-hazel.vercel.app",
+  "https://microsoft-project-1v1qun0qg-yuktharns-projects.vercel.app",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
   "http://localhost:4173",

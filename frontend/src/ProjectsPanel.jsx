@@ -12,7 +12,7 @@ import {
   findingKey, computeTreeAggregates, buildFileTree, sortedChildren,
 } from './vulnLogic';
 
-const API_URL = import.meta.env.VITE_API_URL || 'https://microsoft-project-gel1.onrender.com';
+const API_URL = import.meta.env.VITE_API_URL || 'https://microsoft-project-qel1.onrender.com';
 
 function formatDate(dateStr) {
   if (!dateStr) return 'Never';
